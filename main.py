@@ -17,7 +17,7 @@ from src.helpers import (
 )
 
 class Settings(BaseSettings):
-    model_version: str = "gpt-4-mini"
+    model_version: str = "gpt-4o-mini"
     laws_path: Path = Path("src/personal_income_tax_laws_300.json")
 
 settings = Settings()

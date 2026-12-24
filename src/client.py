@@ -11,7 +11,7 @@ class OpenAIClient:
             default_headers={"Accept-Encoding": "gzip, deflate"},
         )
     
-    async def ask(self, instruction: str, full_question: str, *, model: str = "gpt-4-mini", max_output_tokens: int = 1000) -> str:
+    async def ask(self, instruction: str, full_question: str, *, model: str = "gpt-4o-mini", max_output_tokens: int = 1000) -> str:
         try:
             response = await self.client.responses.create(
                 model = model,
