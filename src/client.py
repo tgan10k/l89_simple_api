@@ -1,0 +1,31 @@
+import logging
+from openai import OpenAI
+
+logger = logging.getLogger(__name__)
+
+class OpenAIClient:
+    def __init__(self, api_key):
+        self.client = OpenAI(
+            api_key = api_key,
+            timeout = 30,
+            default_headers={"Accept-Encoding": "gzip, deflate"},
+        )
+    
+    async def ask(self, instruction: str, full_question: str, *, model: str = "gpt-4-mini", max_output_tokens: int = 1000) -> str:
+        try:
+            response = await self.client.responses.create(
+                model = model,
+                instructions = instruction,
+                input = full_question,
+                max_output_tokens = max_output_tokens,
+            )
+            return response.output_text.strip()
+        except Exception as error:
+            logger.error(f"Error: OpenAI API")
+            logger.error(error)
+            raise RuntimeError(
+                "OpenAI API Error"
+            ) from error
+
+    async def close(self) -> None:
+        await self.client.close()
