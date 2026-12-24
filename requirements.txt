@@ -1,0 +1,5 @@
+fastapi
+google-cloud-secret-manager
+openai
+pydantic-settings
+requests
