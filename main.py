@@ -51,20 +51,21 @@ async def health_check(published_ip: PublishedIPDep):
         "docs": f"Open Swagger at http://{published_ip}:8000/docs"
     }
 
-@app.get("/chat")
+@app.post("/chat")
 async def chat(
     llm_client : LLMClientDep, 
     question: str = Body(..., embed = True)
 ):
     try:
         model_version = settings.model_version
-        laws = get_laws()
+        laws = get_laws(settings.laws_path)
         laws_context = build_laws_context(laws)
 
         question = validate_question(question)
 
         full_question = build_user_prompt(question, laws_context)
-        answer = llm_client.chat(SYSTEM_INSTRUCTIONS, full_question, model = model_version)
+
+        answer = await llm_client.ask(SYSTEM_INSTRUCTIONS, full_question, model = model_version)
         return {
             "question": question,
             "answer": answer,
