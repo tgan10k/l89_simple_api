@@ -34,10 +34,10 @@ class OpenAIClient:
 
 
 class MockOpenAIClient():
-    def __init__(self, api_key: str):
+    def __init__(self, api_keys):
         pass
 
-    async def ask(self, instruction: str, full_question: str) -> str:
+    async def ask(self, *args, **kwargs) -> str:
         await asyncio.sleep(random.uniform(1, 5))
 
         return "This is a mocked AI response."
