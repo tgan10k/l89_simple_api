@@ -1,11 +1,11 @@
 import logging
-from openai import OpenAI
+from openai import AsyncOpenAI
 
 logger = logging.getLogger(__name__)
 
 class OpenAIClient:
     def __init__(self, api_key):
-        self.client = OpenAI(
+        self.client = AsyncOpenAI(
             api_key = api_key,
             timeout = 30,
             default_headers={"Accept-Encoding": "gzip, deflate"},
