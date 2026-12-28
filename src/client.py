@@ -1,4 +1,6 @@
+import random
 import logging
+import asyncio
 from openai import AsyncOpenAI
 
 logger = logging.getLogger(__name__)
@@ -29,3 +31,16 @@ class OpenAIClient:
 
     async def close(self) -> None:
         await self.client.close()
+
+
+class MockOpenAIClient():
+    def __init__(self, api_key: str):
+        pass
+
+    async def ask(self, instruction: str, full_question: str) -> str:
+        await asyncio.sleep(random.uniform(1, 5))
+
+        return "This is a mocked AI response."
+
+    async def close(self):
+        pass

@@ -1,3 +1,4 @@
+import os
 import logging
 from google import auth
 from pathlib import Path
@@ -5,7 +6,7 @@ from contextlib import asynccontextmanager
 from pydantic_settings import BaseSettings
 from fastapi import FastAPI, Body, HTTPException
 
-from src.client import OpenAIClient
+from src.client import OpenAIClient, MockOpenAIClient
 from src.utils import get_external_ip, get_api_key
 from src.dependencies import LLMClientDep, PublishedIPDep
 from src.helpers import (
@@ -26,10 +27,16 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app):
     app.state.published_ip = get_external_ip()
-    _, project_id = auth.default()
-    app.state.llm_client = OpenAIClient(
-        get_api_key(project_id, "openai")
-    )
+
+    if os.getenv("MOCK_LLM") == "true":
+        app.state.llm_client = MockOpenAIClient(
+            "mock_api_key"
+        )
+    else:
+        _, project_id = auth.default()
+        app.state.llm_client = OpenAIClient(
+            get_api_key(project_id, "openai")
+        )
     try:
         yield
     finally:
